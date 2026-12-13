@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AntiTheft Guard — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1>🛡️ Protection Dashboard</h1>
+        <p class="muted" id="ownerSummary" style="margin-bottom: 0;"></p>
+      </div>
+      <div class="actions">
+        <span id="networkBadge" class="status-pill online">Online</span>
+        <button class="secondary" id="syncQueueBtn">Sync Offline Queue (<span id="queueCount">0</span>)</button>
+        <button class="secondary" id="logoutBtn">Lock / Logout</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🔋 Battery Monitor</h3>
+        <p id="batteryStatus" class="muted">Checking battery...</p>
+      </div>
+
+      <div class="card">
+        <h3>📍 GPS Location</h3>
+        <p id="gpsStatus" class="muted">Fetching coordinates...</p>
+        <a id="mapsLink" href="#" target="_blank" style="color: #60a5fa; display: none;">Open in Google Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📸 Camera Snapshot</h3>
+      <div class="actions">
+        <button class="secondary" id="startCameraBtn">Start Camera</button>
+        <button class="secondary" id="captureBtn">Capture Snapshot</button>
+        <button id="triggerAlertBtn">🚨 Trigger Theft Alert</button>
+      </div>
+      <video id="videoFeed" autoplay playsinline></video>
+      <canvas id="canvas" style="display: none;"></canvas>
+      <img id="snapshotPreview" alt="Captured snapshot preview" style="display: none;" />
+    </div>
+
+    <div class="card">
+      <h3>📋 Activity & Offline Log</h3>
+      <ul class="log-list" id="activityLog"></ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

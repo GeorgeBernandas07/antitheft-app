@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>AntiTheft Guard — Mobile Login & OTP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="login-wrapper">
+    <section class="card">
+      <div class="step-indicator" id="stepBadge">Step 1 of 2 • User ID Verification</div>
+      <h1>🛡️ AntiTheft Login</h1>
+      <p class="muted" id="stepSubtitle">
+        Enter your User ID and alert contacts to receive a 6-digit verification OTP.
+      </p>
+
+      <!-- STEP 1: User ID & Contact Details -->
+      <form id="userIdForm">
+        <div class="form-group">
+          <label for="userId">User ID</label>
+          <input
+            type="text"
+            id="userId"
+            placeholder="e.g. user101 or karthik_guard"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="alertEmail">Alert Email Address</label>
+          <input
+            type="email"
+            id="alertEmail"
+            placeholder="owner@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="whatsappPhone">WhatsApp Number (with country code)</label>
+          <input
+            type="tel"
+            id="whatsappPhone"
+            placeholder="+919876543210"
+            autocomplete="tel"
+          />
+        </div>
+
+        <button type="submit" id="sendOtpBtn" style="width: 100%;">
+          Verify User ID & Send OTP
+        </button>
+      </form>
+
+      <!-- STEP 2: OTP Verification -->
+      <form id="otpForm" style="display: none;">
+        <div class="form-group">
+          <label for="otpInput">Enter 6-Digit OTP</label>
+          <input
+            type="text"
+            id="otpInput"
+            class="otp-input"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            placeholder="••••••"
+            autocomplete="one-time-code"
+            required
+          />
+        </div>
+
+        <button type="submit" id="verifyOtpBtn" style="width: 100%; margin-bottom: 10px;">
+          Verify OTP & Open Dashboard
+        </button>
+
+        <div class="btn-row">
+          <button type="button" class="secondary" id="resendOtpBtn">Resend OTP</button>
+          <button type="button" class="secondary" id="changeUserBtn">Change User ID</button>
+        </div>
+      </form>
+
+      <div id="authBanner" class="banner-msg" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
