@@ -79,7 +79,3 @@ Summary:
 Backend: Live on Render https://antitheft-backend-nzjg.onrender.com
 
 Frontend: Live on Vercel https://antitheft-app.vercel.app
-
-Backend: Live on Render https://antitheft-backend-nzjg.onrender.com
-
-Frontend: Live on Vercel https://antitheft-app.vercel.app
