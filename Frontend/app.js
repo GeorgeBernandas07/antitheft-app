@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://antitheft-backend-nzjg.onrender.com";
 const API_URL = `${API_BASE}/api/alert`;
 const OTP_API_URL = `${API_BASE}/api/send-otp`;
 const QUEUE_KEY = "antitheft_offline_queue";
